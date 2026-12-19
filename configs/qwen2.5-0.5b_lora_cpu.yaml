@@ -1,0 +1,23 @@
+# Real model, CPU-only LoRA run: one epoch on the full train split.
+# Needs no GPU but is slow: on the author's Windows laptop two optimizer steps did
+# not finish within 7.5 minutes, so this run was not completed. Prefer
+# qwen2.5-0.5b_lora.yaml on a GPU.
+run_name: qwen2.5-0.5b-lora-cpu
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+max_seq_len: 384
+epochs: 1
+per_device_batch_size: 4
+grad_accum_steps: 2
+learning_rate: 2.0e-4
+warmup_steps: 5
+lr_scheduler: cosine
+precision: fp32
+logging_steps: 5
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+tracking:
+  backend: json

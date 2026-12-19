@@ -1,0 +1,1763 @@
+{
+  "name": "rules",
+  "predictor": "rules",
+  "model": "regex+keywords",
+  "split": "test",
+  "where": "local Windows 11 laptop CPU (no model)",
+  "timestamp": "2026-12-19T12:24:25+00:00",
+  "metrics": {
+    "n": 115,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "exact_match_rate": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "per_field_accuracy": {
+      "customer_name": 1.0,
+      "order_id": 1.0,
+      "product": 1.0,
+      "issue_category": 1.0,
+      "priority": 1.0,
+      "refund_requested": 1.0,
+      "contact_email": 1.0
+    }
+  },
+  "errors": 0,
+  "latency_s": {
+    "mean": 4.7486956843741886e-05,
+    "p50": 3.2500000088475645e-05,
+    "p95": 9.109999518841505e-05
+  },
+  "tokens": {
+    "mean_input": 0.0,
+    "mean_output": 0.0
+  },
+  "examples": [
+    {
+      "id": "raw-00000",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ravi Kowalski",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ravi Kowalski\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00002",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Mateo Ivanova",
+        "issue_category": "shipping",
+        "order_id": "ORD-805650",
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Mateo Ivanova\", \"order_id\": \"ORD-805650\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00016",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Fatima Nguyen",
+        "issue_category": "shipping",
+        "order_id": "ORD-251055",
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Fatima Nguyen\", \"order_id\": \"ORD-251055\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00029",
+      "gold": {
+        "contact_email": "ravi.haddad@example.com",
+        "customer_name": "Ravi Haddad",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ravi Haddad\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": \"ravi.haddad@example.com\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00034",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Omar Fischer",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Omar Fischer\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00035",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "low",
+        "product": "Nimbus Pro headphones",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Nimbus Pro headphones\", \"issue_category\": \"returns\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00036",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-154723",
+        "priority": "urgent",
+        "product": "Volt X charger",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-154723\", \"product\": \"Volt X charger\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00038",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-661216",
+        "priority": "high",
+        "product": "Zen yoga mat",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-661216\", \"product\": \"Zen yoga mat\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00040",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Liam Kim",
+        "issue_category": "shipping",
+        "order_id": "ORD-831267",
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Liam Kim\", \"order_id\": \"ORD-831267\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00043",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Hana Mensah",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Hana Mensah\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00045",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-365115",
+        "priority": "low",
+        "product": "Orbit router",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-365115\", \"product\": \"Orbit router\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00046",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "low",
+        "product": "Zen yoga mat",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Zen yoga mat\", \"issue_category\": \"returns\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00051",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "urgent",
+        "product": "Photon e-reader",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Photon e-reader\", \"issue_category\": \"returns\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00052",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-858666",
+        "priority": "urgent",
+        "product": "Aero 2 smartwatch",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-858666\", \"product\": \"Aero 2 smartwatch\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00054",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-565568",
+        "priority": "high",
+        "product": "Brew Master kettle",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-565568\", \"product\": \"Brew Master kettle\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00055",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Kwame Nguyen",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Nguyen\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00056",
+      "gold": {
+        "contact_email": "ava.okafor@example.org",
+        "customer_name": "Ava Okafor",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ava Okafor\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"ava.okafor@example.org\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00073",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "medium",
+        "product": "Zen yoga mat",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Zen yoga mat\", \"issue_category\": \"returns\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00074",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Sofia Dubois",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Sofia Dubois\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00079",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Chen Gupta",
+        "issue_category": "billing",
+        "order_id": "ORD-517444",
+        "priority": "low",
+        "product": "Photon e-reader",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Chen Gupta\", \"order_id\": \"ORD-517444\", \"product\": \"Photon e-reader\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00081",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-429752",
+        "priority": "low",
+        "product": "Volt X charger",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-429752\", \"product\": \"Volt X charger\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00083",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "low",
+        "product": "Family Plan subscription",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Family Plan subscription\", \"issue_category\": \"returns\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00086",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Amara Silva",
+        "issue_category": "shipping",
+        "order_id": "ORD-161853",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Amara Silva\", \"order_id\": \"ORD-161853\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00102",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Omar Nguyen",
+        "issue_category": "shipping",
+        "order_id": "ORD-511403",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Omar Nguyen\", \"order_id\": \"ORD-511403\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00110",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Diego Kowalski",
+        "issue_category": "shipping",
+        "order_id": "ORD-325183",
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Kowalski\", \"order_id\": \"ORD-325183\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00113",
+      "gold": {
+        "contact_email": "diego.silva@mail.test",
+        "customer_name": "Diego Silva",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Silva\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": \"diego.silva@mail.test\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00117",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Chen Patel",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Chen Patel\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00122",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Noah Brennan",
+        "issue_category": "billing",
+        "order_id": "ORD-989593",
+        "priority": "high",
+        "product": "Atlas backpack",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Noah Brennan\", \"order_id\": \"ORD-989593\", \"product\": \"Atlas backpack\", \"issue_category\": \"billing\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00133",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Priya Moreau",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Priya Moreau\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00141",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-766216",
+        "priority": "low",
+        "product": "Zen yoga mat",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-766216\", \"product\": \"Zen yoga mat\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00150",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Elena Silva",
+        "issue_category": "shipping",
+        "order_id": "ORD-998177",
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Elena Silva\", \"order_id\": \"ORD-998177\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00160",
+      "gold": {
+        "contact_email": "chen.haddad@example.org",
+        "customer_name": "Chen Haddad",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Chen Haddad\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": \"chen.haddad@example.org\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00167",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Hana Haddad",
+        "issue_category": "billing",
+        "order_id": "ORD-303524",
+        "priority": "low",
+        "product": "Echo Mini speaker",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Hana Haddad\", \"order_id\": \"ORD-303524\", \"product\": \"Echo Mini speaker\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00179",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ingrid Kim",
+        "issue_category": "billing",
+        "order_id": "ORD-921048",
+        "priority": "low",
+        "product": "Stride running shoes",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Ingrid Kim\", \"order_id\": \"ORD-921048\", \"product\": \"Stride running shoes\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00181",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-483732",
+        "priority": "high",
+        "product": "Photon e-reader",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-483732\", \"product\": \"Photon e-reader\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00182",
+      "gold": {
+        "contact_email": "elena.gupta@mail.test",
+        "customer_name": "Elena Gupta",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Elena Gupta\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"elena.gupta@mail.test\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00190",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Sofia Okafor",
+        "issue_category": "billing",
+        "order_id": "ORD-918564",
+        "priority": "urgent",
+        "product": "Aero 2 smartwatch",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Sofia Okafor\", \"order_id\": \"ORD-918564\", \"product\": \"Aero 2 smartwatch\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00195",
+      "gold": {
+        "contact_email": "kwame.patel@example.net",
+        "customer_name": "Kwame Patel",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Patel\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": \"kwame.patel@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00200",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Kwame Brennan",
+        "issue_category": "billing",
+        "order_id": "ORD-541863",
+        "priority": "high",
+        "product": "Family Plan subscription",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Brennan\", \"order_id\": \"ORD-541863\", \"product\": \"Family Plan subscription\", \"issue_category\": \"billing\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00208",
+      "gold": {
+        "contact_email": "priya.brennan@example.com",
+        "customer_name": "Priya Brennan",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Priya Brennan\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"priya.brennan@example.com\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00216",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Chen Moreau",
+        "issue_category": "billing",
+        "order_id": "ORD-258365",
+        "priority": "low",
+        "product": "PixelCam 4K",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Chen Moreau\", \"order_id\": \"ORD-258365\", \"product\": \"PixelCam 4K\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00219",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Liam Okafor",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Liam Okafor\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00221",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ingrid Kowalski",
+        "issue_category": "shipping",
+        "order_id": "ORD-441209",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ingrid Kowalski\", \"order_id\": \"ORD-441209\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00233",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "high",
+        "product": "Brew Master kettle",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Brew Master kettle\", \"issue_category\": \"returns\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00238",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "urgent",
+        "product": "CloudSync Premium",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"CloudSync Premium\", \"issue_category\": \"returns\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00243",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "low",
+        "product": "Photon e-reader",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Photon e-reader\", \"issue_category\": \"returns\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00244",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ethan Gupta",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ethan Gupta\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00249",
+      "gold": {
+        "contact_email": "kwame.kim@example.net",
+        "customer_name": "Kwame Kim",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Kim\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": \"kwame.kim@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00253",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ava Moreau",
+        "issue_category": "billing",
+        "order_id": "ORD-146891",
+        "priority": "medium",
+        "product": "Stride running shoes",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ava Moreau\", \"order_id\": \"ORD-146891\", \"product\": \"Stride running shoes\", \"issue_category\": \"billing\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00258",
+      "gold": {
+        "contact_email": "priya.larsen@example.org",
+        "customer_name": "Priya Larsen",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Priya Larsen\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"priya.larsen@example.org\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00275",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Sofia Tanaka",
+        "issue_category": "shipping",
+        "order_id": "ORD-429713",
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Sofia Tanaka\", \"order_id\": \"ORD-429713\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00276",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Omar Brennan",
+        "issue_category": "shipping",
+        "order_id": "ORD-432287",
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Omar Brennan\", \"order_id\": \"ORD-432287\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00283",
+      "gold": {
+        "contact_email": "hana.tanaka@mail.test",
+        "customer_name": "Hana Tanaka",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Hana Tanaka\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"hana.tanaka@mail.test\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00287",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ethan Kowalski",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ethan Kowalski\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00288",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-599597",
+        "priority": "low",
+        "product": "Lumen desk lamp",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-599597\", \"product\": \"Lumen desk lamp\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00289",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ravi Brennan",
+        "issue_category": "billing",
+        "order_id": "ORD-917092",
+        "priority": "urgent",
+        "product": "Brew Master kettle",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ravi Brennan\", \"order_id\": \"ORD-917092\", \"product\": \"Brew Master kettle\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00296",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Diego Dubois",
+        "issue_category": "shipping",
+        "order_id": "ORD-455044",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Dubois\", \"order_id\": \"ORD-455044\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00307",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Mateo Rossi",
+        "issue_category": "shipping",
+        "order_id": "ORD-129877",
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Mateo Rossi\", \"order_id\": \"ORD-129877\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00315",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-859908",
+        "priority": "high",
+        "product": "Glide keyboard",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-859908\", \"product\": \"Glide keyboard\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00324",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "medium",
+        "product": "Photon e-reader",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Photon e-reader\", \"issue_category\": \"returns\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00326",
+      "gold": {
+        "contact_email": "noah.silva@example.org",
+        "customer_name": "Noah Silva",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Noah Silva\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"noah.silva@example.org\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00338",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-179111",
+        "priority": "low",
+        "product": "Atlas backpack",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-179111\", \"product\": \"Atlas backpack\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00339",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Elena Dubois",
+        "issue_category": "billing",
+        "order_id": "ORD-254817",
+        "priority": "urgent",
+        "product": "CloudSync Premium",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Elena Dubois\", \"order_id\": \"ORD-254817\", \"product\": \"CloudSync Premium\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00341",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "medium",
+        "product": "Glide keyboard",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Glide keyboard\", \"issue_category\": \"returns\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00343",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Kwame Larsen",
+        "issue_category": "shipping",
+        "order_id": "ORD-148105",
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Larsen\", \"order_id\": \"ORD-148105\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00344",
+      "gold": {
+        "contact_email": "mateo.okafor@example.org",
+        "customer_name": "Mateo Okafor",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Mateo Okafor\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"mateo.okafor@example.org\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00346",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "medium",
+        "product": "Volt X charger",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Volt X charger\", \"issue_category\": \"returns\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00347",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Diego Silva",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Silva\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00370",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-448837",
+        "priority": "low",
+        "product": "Lumen desk lamp",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-448837\", \"product\": \"Lumen desk lamp\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00376",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Elena Haddad",
+        "issue_category": "billing",
+        "order_id": "ORD-858700",
+        "priority": "urgent",
+        "product": "Aero 2 smartwatch",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Elena Haddad\", \"order_id\": \"ORD-858700\", \"product\": \"Aero 2 smartwatch\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00383",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Yuki Gupta",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Yuki Gupta\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00393",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Zoe Larsen",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Zoe Larsen\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00394",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "high",
+        "product": "Lumen desk lamp",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Lumen desk lamp\", \"issue_category\": \"returns\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00410",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Yuki Nguyen",
+        "issue_category": "billing",
+        "order_id": "ORD-907274",
+        "priority": "low",
+        "product": "Aero 2 smartwatch",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Yuki Nguyen\", \"order_id\": \"ORD-907274\", \"product\": \"Aero 2 smartwatch\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00411",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Amara Dubois",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Amara Dubois\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00412",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Diego Dubois",
+        "issue_category": "shipping",
+        "order_id": "ORD-627886",
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Dubois\", \"order_id\": \"ORD-627886\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00416",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Chen Patel",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Chen Patel\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00421",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-873830",
+        "priority": "urgent",
+        "product": "Brew Master kettle",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-873830\", \"product\": \"Brew Master kettle\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00428",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Omar Alvarez",
+        "issue_category": "shipping",
+        "order_id": "ORD-227278",
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Omar Alvarez\", \"order_id\": \"ORD-227278\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00430",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Sofia Brennan",
+        "issue_category": "shipping",
+        "order_id": "ORD-795756",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Sofia Brennan\", \"order_id\": \"ORD-795756\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00431",
+      "gold": {
+        "contact_email": "elena.larsen@example.net",
+        "customer_name": "Elena Larsen",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Elena Larsen\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": \"elena.larsen@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00435",
+      "gold": {
+        "contact_email": "ava.ivanova@mail.test",
+        "customer_name": "Ava Ivanova",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ava Ivanova\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"ava.ivanova@mail.test\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00438",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ingrid Gupta",
+        "issue_category": "billing",
+        "order_id": "ORD-629044",
+        "priority": "low",
+        "product": "CloudSync Premium",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Ingrid Gupta\", \"order_id\": \"ORD-629044\", \"product\": \"CloudSync Premium\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00447",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Zoe Larsen",
+        "issue_category": "billing",
+        "order_id": "ORD-603559",
+        "priority": "low",
+        "product": "Nimbus Pro headphones",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Zoe Larsen\", \"order_id\": \"ORD-603559\", \"product\": \"Nimbus Pro headphones\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00450",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "urgent",
+        "product": "PixelCam 4K",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"PixelCam 4K\", \"issue_category\": \"returns\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00457",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "urgent",
+        "product": "Aero 2 smartwatch",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Aero 2 smartwatch\", \"issue_category\": \"returns\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00461",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-302428",
+        "priority": "urgent",
+        "product": "Volt X charger",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-302428\", \"product\": \"Volt X charger\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00475",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Yuki Gupta",
+        "issue_category": "billing",
+        "order_id": "ORD-509746",
+        "priority": "high",
+        "product": "PixelCam 4K",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Yuki Gupta\", \"order_id\": \"ORD-509746\", \"product\": \"PixelCam 4K\", \"issue_category\": \"billing\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00486",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Amara Haddad",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Amara Haddad\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00492",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Fatima Tanaka",
+        "issue_category": "shipping",
+        "order_id": "ORD-309627",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Fatima Tanaka\", \"order_id\": \"ORD-309627\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00500",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Kwame Patel",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Kwame Patel\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00509",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-472426",
+        "priority": "low",
+        "product": "Orbit router",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-472426\", \"product\": \"Orbit router\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00515",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-779099",
+        "priority": "urgent",
+        "product": "Volt X charger",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-779099\", \"product\": \"Volt X charger\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00523",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-135851",
+        "priority": "high",
+        "product": "Family Plan subscription",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-135851\", \"product\": \"Family Plan subscription\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00527",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ethan Mensah",
+        "issue_category": "billing",
+        "order_id": "ORD-682325",
+        "priority": "low",
+        "product": "Volt X charger",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Ethan Mensah\", \"order_id\": \"ORD-682325\", \"product\": \"Volt X charger\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00529",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Omar Kim",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Omar Kim\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00530",
+      "gold": {
+        "contact_email": "fatima.ivanova@mail.test",
+        "customer_name": "Fatima Ivanova",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Fatima Ivanova\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"fatima.ivanova@mail.test\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00534",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ethan Silva",
+        "issue_category": "shipping",
+        "order_id": "ORD-147090",
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ethan Silva\", \"order_id\": \"ORD-147090\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00536",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-733634",
+        "priority": "urgent",
+        "product": "Glide keyboard",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-733634\", \"product\": \"Glide keyboard\", \"issue_category\": \"technical\", \"priority\": \"urgent\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00538",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Ava Rossi",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ava Rossi\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00541",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-218851",
+        "priority": "low",
+        "product": "Lumen desk lamp",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-218851\", \"product\": \"Lumen desk lamp\", \"issue_category\": \"technical\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00542",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Liam Alvarez",
+        "issue_category": "shipping",
+        "order_id": "ORD-635953",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Liam Alvarez\", \"order_id\": \"ORD-635953\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00552",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Fatima Fischer",
+        "issue_category": "other",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Fatima Fischer\", \"order_id\": null, \"product\": null, \"issue_category\": \"other\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00573",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Diego Alvarez",
+        "issue_category": "billing",
+        "order_id": "ORD-140899",
+        "priority": "urgent",
+        "product": "Nimbus Pro headphones",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Alvarez\", \"order_id\": \"ORD-140899\", \"product\": \"Nimbus Pro headphones\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00584",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Liam Nguyen",
+        "issue_category": "shipping",
+        "order_id": "ORD-845340",
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Liam Nguyen\", \"order_id\": \"ORD-845340\", \"product\": null, \"issue_category\": \"shipping\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00589",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Lucas Fischer",
+        "issue_category": "billing",
+        "order_id": "ORD-212135",
+        "priority": "high",
+        "product": "CloudSync Premium",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Lucas Fischer\", \"order_id\": \"ORD-212135\", \"product\": \"CloudSync Premium\", \"issue_category\": \"billing\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00591",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "returns",
+        "order_id": null,
+        "priority": "high",
+        "product": "Nimbus Pro headphones",
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": null, \"order_id\": null, \"product\": \"Nimbus Pro headphones\", \"issue_category\": \"returns\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00596",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Amara Silva",
+        "issue_category": "billing",
+        "order_id": "ORD-847108",
+        "priority": "low",
+        "product": "Family Plan subscription",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Amara Silva\", \"order_id\": \"ORD-847108\", \"product\": \"Family Plan subscription\", \"issue_category\": \"billing\", \"priority\": \"low\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00602",
+      "gold": {
+        "contact_email": "fatima.gupta@example.com",
+        "customer_name": "Fatima Gupta",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "high",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Fatima Gupta\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"high\", \"refund_requested\": false, \"contact_email\": \"fatima.gupta@example.com\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00607",
+      "gold": {
+        "contact_email": "liam.nguyen@example.net",
+        "customer_name": "Liam Nguyen",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "low",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Liam Nguyen\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"low\", \"refund_requested\": false, \"contact_email\": \"liam.nguyen@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00617",
+      "gold": {
+        "contact_email": "ingrid.larsen@example.net",
+        "customer_name": "Ingrid Larsen",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Ingrid Larsen\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"ingrid.larsen@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00621",
+      "gold": {
+        "contact_email": null,
+        "customer_name": null,
+        "issue_category": "technical",
+        "order_id": "ORD-621600",
+        "priority": "high",
+        "product": "CloudSync Premium",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": null, \"order_id\": \"ORD-621600\", \"product\": \"CloudSync Premium\", \"issue_category\": \"technical\", \"priority\": \"high\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00627",
+      "gold": {
+        "contact_email": "diego.ivanova@example.net",
+        "customer_name": "Diego Ivanova",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "urgent",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Diego Ivanova\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"urgent\", \"refund_requested\": false, \"contact_email\": \"diego.ivanova@example.net\"}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00629",
+      "gold": {
+        "contact_email": null,
+        "customer_name": "Elena Brennan",
+        "issue_category": "billing",
+        "order_id": "ORD-660672",
+        "priority": "urgent",
+        "product": "Brew Master kettle",
+        "refund_requested": true
+      },
+      "output": "{\"customer_name\": \"Elena Brennan\", \"order_id\": \"ORD-660672\", \"product\": \"Brew Master kettle\", \"issue_category\": \"billing\", \"priority\": \"urgent\", \"refund_requested\": true, \"contact_email\": null}",
+      "error": null,
+      "exact_match": true
+    },
+    {
+      "id": "raw-00630",
+      "gold": {
+        "contact_email": "yuki.haddad@example.net",
+        "customer_name": "Yuki Haddad",
+        "issue_category": "account",
+        "order_id": null,
+        "priority": "medium",
+        "product": null,
+        "refund_requested": false
+      },
+      "output": "{\"customer_name\": \"Yuki Haddad\", \"order_id\": null, \"product\": null, \"issue_category\": \"account\", \"priority\": \"medium\", \"refund_requested\": false, \"contact_email\": \"yuki.haddad@example.net\"}",
+      "error": null,
+      "exact_match": true
+    }
+  ]
+}

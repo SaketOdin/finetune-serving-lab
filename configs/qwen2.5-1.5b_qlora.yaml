@@ -1,0 +1,28 @@
+# Single-GPU QLoRA run: 4-bit NF4 base weights + bf16 LoRA adapters.
+# Needs CUDA and `pip install -e ".[ml,qlora]"`. Not yet run - see README "Results".
+run_name: qwen2.5-1.5b-qlora
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+device: cuda
+max_seq_len: 512
+epochs: 3
+per_device_batch_size: 8
+grad_accum_steps: 2
+learning_rate: 2.0e-4
+warmup_steps: 10
+lr_scheduler: cosine
+precision: bf16
+gradient_checkpointing: true
+logging_steps: 5
+eval_steps: 25
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+quant:
+  load_in_4bit: true
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+tracking:
+  backend: json

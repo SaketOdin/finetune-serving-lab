@@ -1,0 +1,22 @@
+# Single-GPU LoRA run (bf16). Sized for a 16-24 GB card (e.g. T4 needs fp16 instead
+# of bf16; L4/A10G/A100 support bf16). Not yet run - see README "Results".
+run_name: qwen2.5-0.5b-lora
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+device: cuda
+max_seq_len: 512
+epochs: 3
+per_device_batch_size: 16
+grad_accum_steps: 1
+learning_rate: 2.0e-4
+warmup_steps: 10
+lr_scheduler: cosine
+precision: bf16
+logging_steps: 5
+eval_steps: 25
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+tracking:
+  backend: json

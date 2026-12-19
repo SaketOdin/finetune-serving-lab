@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: lint, types, unit + API tests (no torch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Type check
+        run: mypy ftl tests
+      - name: Dataset is reproducible from the generator
+        run: python -m ftl.data.build --check
+      - name: Unit + API tests
+        run: pytest -q -m "not slow"
+      - name: Rule-based baseline eval (quality floor)
+        run: python -m ftl.eval.run --predictor rules --where "GitHub Actions ubuntu-latest"
+
+  smoke-train:
+    name: CPU smoke train (tiny model)
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU-only torch (PyTorch CPU index), then the ML extra
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[ml,dev]"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-tiny-random-llama-v1
+      - name: Slow tests (train -> save adapter -> reload -> generate)
+        run: pytest -q -m slow
+      - name: CLI smoke train + eval
+        run: |
+          python -m ftl.train.trainer --config configs/tiny_cpu.yaml
+          python -m ftl.eval.run --predictor hf --model hf-internal-testing/tiny-random-LlamaForCausalLM \
+            --adapter outputs/tiny-cpu-smoke/adapter --limit 8 --max-new-tokens 16 --name tiny-ci \
+            --where "GitHub Actions ubuntu-latest CPU"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-train-run
+          path: |
+            runs/
+            outputs/tiny-cpu-smoke/train_summary.json
+            reports/
+
+  docker:
+    name: Docker build (CPU server)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: finetune-serving-lab:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

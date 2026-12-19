@@ -1,0 +1,94 @@
+# GPU serving on Kubernetes: vLLM (OpenAI-compatible) + the LoRA adapter.
+# Assumes the NVIDIA device plugin / GPU Operator is installed (exposes the
+# `nvidia.com/gpu` resource). Not applied to a real cluster yet - validate with
+# `kubectl apply --dry-run=server -f deploy/k8s/` against your cluster.
+apiVersion: v1
+kind: Namespace
+metadata: { name: ftl }
+---
+# Adapter weights are produced by training and copied here (e.g. by a Job that syncs
+# from object storage). Weights never go into git or the container image.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: ftl-adapters, namespace: ftl }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 2Gi } }
+---
+# HF_TOKEN (needed only for gated base models such as Llama) lives in `ftl-secrets`,
+# ideally synced from a secrets manager via External Secrets Operator.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: vllm, namespace: ftl, labels: { app: vllm } }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }   # one GPU per pod; avoid needing 2 GPUs during a rollout
+  selector: { matchLabels: { app: vllm } }
+  template:
+    metadata:
+      labels: { app: vllm }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      # Schedule onto GPU nodes only. The label depends on your cluster: GPU Feature
+      # Discovery sets `nvidia.com/gpu.present`; GKE uses `cloud.google.com/gke-accelerator`.
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - { key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest   # pin a tag/digest in production
+          args:
+            - --model=Qwen/Qwen2.5-0.5B-Instruct
+            - --served-model-name=qwen2.5-0.5b-base
+            - --enable-lora
+            - --lora-modules=ticket-extractor=/adapters/ticket-extractor
+            - --max-lora-rank=16
+            - --max-model-len=2048
+            - --gpu-memory-utilization=0.90
+            - --port=8000
+          ports: [{ name: http, containerPort: 8000 }]
+          env:
+            - name: HF_TOKEN
+              valueFrom: { secretKeyRef: { name: ftl-secrets, key: HF_TOKEN, optional: true } }
+          resources:
+            requests: { cpu: "2", memory: 12Gi, nvidia.com/gpu: 1 }
+            limits: { cpu: "4", memory: 16Gi, nvidia.com/gpu: 1 }
+          # Model download + CUDA graph capture can take minutes: a startup probe keeps
+          # liveness from killing the pod while it loads.
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          volumeMounts:
+            - { name: adapters, mountPath: /adapters, readOnly: true }
+            - { name: hf-cache, mountPath: /root/.cache/huggingface }
+            - { name: dshm, mountPath: /dev/shm }
+      volumes:
+        - name: adapters
+          persistentVolumeClaim: { claimName: ftl-adapters }
+        - name: hf-cache
+          emptyDir: {}
+        - name: dshm             # PyTorch/NCCL need more shared memory than the 64Mi default
+          emptyDir: { medium: Memory, sizeLimit: 2Gi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: vllm, namespace: ftl }
+spec:
+  selector: { app: vllm }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: vllm, namespace: ftl }
+spec:
+  maxUnavailable: 1
+  selector: { matchLabels: { app: vllm } }

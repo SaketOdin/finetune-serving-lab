@@ -1,0 +1,23 @@
+# CPU smoke test: proves the whole train -> save adapter -> load -> generate path
+# works in seconds. The tiny random model learns nothing useful; quality numbers
+# from this run are meaningless by design.
+run_name: tiny-cpu-smoke
+base_model: hf-internal-testing/tiny-random-LlamaForCausalLM
+device: cpu
+max_seq_len: 384
+max_train_samples: 32
+max_eval_samples: 8
+max_steps: 4
+per_device_batch_size: 4
+learning_rate: 1.0e-3
+lr_scheduler: constant
+logging_steps: 1
+precision: fp32
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, v_proj]
+tracking:
+  backend: json
+  run_dir: runs

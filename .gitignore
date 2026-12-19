@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env
+.coverage
+htmlcov/
+*.log
+
+# Training artefacts: checkpoints, adapters and run logs never go into git.
+outputs/
+runs/
+mlruns/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.gguf

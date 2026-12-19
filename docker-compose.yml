@@ -1,0 +1,68 @@
+# Profiles:
+#   docker compose --profile cpu up --build   -> FastAPI/transformers server on :8001 + Prometheus
+#   docker compose --profile gpu up           -> vLLM OpenAI-compatible server on :8000 + Prometheus
+# Both serve the same LoRA adapter from ./outputs (train it first, see README).
+x-adapter: &adapter_dir ./outputs/qwen2.5-0.5b-lora/adapter
+
+services:
+  api-cpu:
+    profiles: [cpu]
+    build: .
+    image: finetune-serving-lab:cpu
+    ports: ["8001:8000"]
+    environment:
+      FTL_ENGINE: hf
+      FTL_MODEL_ID: Qwen/Qwen2.5-0.5B-Instruct
+      FTL_ADAPTER_PATH: /models/adapter
+      FTL_MAX_BATCH_SIZE: "8"
+      FTL_MAX_QUEUE: "64"
+    volumes:
+      - type: bind
+        source: *adapter_dir
+        target: /models/adapter
+        read_only: true
+      - hf-cache:/home/app/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz')"]
+      interval: 15s
+      start_period: 180s
+
+  vllm:
+    profiles: [gpu]
+    # Pin a specific tag in production; flags below follow vLLM's documented OpenAI server CLI.
+    image: vllm/vllm-openai:latest
+    ports: ["8000:8000"]
+    ipc: host
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    command:
+      - --model=Qwen/Qwen2.5-0.5B-Instruct
+      - --served-model-name=qwen2.5-0.5b-base
+      - --enable-lora
+      - --lora-modules=ticket-extractor=/adapters/ticket-extractor
+      - --max-lora-rank=16
+      - --max-model-len=2048
+      - --gpu-memory-utilization=0.90
+    volumes:
+      - type: bind
+        source: *adapter_dir
+        target: /adapters/ticket-extractor
+        read_only: true
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  prometheus:
+    profiles: [cpu, gpu]
+    image: prom/prometheus:v3.1.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+volumes:
+  hf-cache:

@@ -1,0 +1,115 @@
+{
+  "cleaning": {
+    "dropped": {
+      "duplicate": 27,
+      "invalid_label": 8,
+      "too_short": 6,
+      "ungrounded_label": 7
+    },
+    "input_rows": 642,
+    "output_rows": 594
+  },
+  "generator": {
+    "n_per_template": 20,
+    "seed": 13,
+    "split_strategy": "template"
+  },
+  "held_out_templates": {
+    "test": [
+      "acc-02",
+      "bil-04",
+      "oth-05",
+      "ret-05",
+      "shp-03",
+      "tec-05"
+    ],
+    "val": [
+      "acc-01",
+      "bil-03",
+      "oth-04",
+      "ret-04",
+      "shp-04",
+      "tec-04"
+    ]
+  },
+  "splits": {
+    "test": {
+      "issue_category": {
+        "account": 20,
+        "billing": 20,
+        "other": 20,
+        "returns": 15,
+        "shipping": 20,
+        "technical": 20
+      },
+      "mean_chars": 128.0,
+      "null_rate": {
+        "contact_email": 0.826,
+        "customer_name": 0.304,
+        "order_id": 0.478,
+        "product": 0.522
+      },
+      "priority": {
+        "high": 27,
+        "low": 32,
+        "medium": 22,
+        "urgent": 34
+      },
+      "refund_requested_true": 18,
+      "rows": 115,
+      "templates": 6
+    },
+    "train": {
+      "issue_category": {
+        "account": 59,
+        "billing": 60,
+        "other": 60,
+        "returns": 60,
+        "shipping": 60,
+        "technical": 60
+      },
+      "mean_chars": 129.3,
+      "null_rate": {
+        "contact_email": 0.61,
+        "customer_name": 0.276,
+        "order_id": 0.554,
+        "product": 0.279
+      },
+      "priority": {
+        "high": 87,
+        "low": 85,
+        "medium": 108,
+        "urgent": 79
+      },
+      "refund_requested_true": 107,
+      "rows": 359,
+      "templates": 18
+    },
+    "val": {
+      "issue_category": {
+        "account": 20,
+        "billing": 20,
+        "other": 20,
+        "returns": 20,
+        "shipping": 20,
+        "technical": 20
+      },
+      "mean_chars": 142.8,
+      "null_rate": {
+        "contact_email": 0.167,
+        "customer_name": 0.333,
+        "order_id": 1.0,
+        "product": 0.167
+      },
+      "priority": {
+        "high": 37,
+        "low": 31,
+        "medium": 32,
+        "urgent": 20
+      },
+      "refund_requested_true": 27,
+      "rows": 120,
+      "templates": 6
+    }
+  }
+}
