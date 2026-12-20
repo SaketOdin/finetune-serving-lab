@@ -188,6 +188,19 @@ This project was built with AI assistance (Claude). Every number in this README 
 command that was actually run and is labelled with where it ran; GPU results are left blank
 until a GPU run produces them.
 
+## Run in a dev container
+
+Needs Docker Desktop and VS Code with the **Dev Containers** extension (or the `devcontainer` CLI).
+Open the repo and choose **Reopen in Container**. It installs the dependencies, so the commands below work as-is:
+
+```bash
+pytest -q
+```
+
+Ports forwarded to your machine: 8000. The same setup is built and tested in CI (`.github/workflows/devcontainer.yml`).
+
+CPU only: training here is slow. Use a GPU machine for real fine-tuning runs.
+
 ## License
 
 MIT - see [LICENSE](LICENSE).
