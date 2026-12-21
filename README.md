@@ -182,9 +182,9 @@ deploy/                     k8s GPU manifest, Prometheus config
 docs/                       architecture, ADRs, interview guide, data/model cards, cost model
 ```
 
-## Built with AI assistance
+## How this was built
 
-This project was built with AI assistance (Claude). Every number in this README comes from a
+Designed and directed by Saket Gupta; code largely written with Claude (AI pair-programmer). Every number in this README comes from a
 command that was actually run and is labelled with where it ran; GPU results are left blank
 until a GPU run produces them.
 
